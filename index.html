@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the site fit phone screens properly -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<title>Divexa | Websites for businesses in Rwanda</title>
+<!-- Text Google and WhatsApp show when your link is shared. Edit it. -->
+<meta name="description" content="Divexa: Websites for businesses, Management systems, Online shops, Care and updates of systems in Rwanda and all over the world.">
+<!-- Fonts: Bricolage Grotesque (headings) and DM Sans (text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 1. Colours and sizes in one place (change here, changes everywhere) ---------- */
+:root{
+  --ink:#24071F;      /* darkest text (deeper than aubergine) */
+  --paper:#DDE3E8;    /* Ice Silver: page background */
+  --white:#fff;
+  --brand:#3A0F34;    /* Deep Aubergine: main brand colour */
+  --orchid:#B04A94;   /* accent (lighter purple) */
+  --steel:#8FA3B3;    /* accent (darker silver-blue) */
+  --muted:#5A4556;    /* softer text */
+  --line:#C3CDD6;     /* thin borders */
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:14px;max-width:18ch}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:44px}
+/* Visible outline when using the keyboard (accessibility) */
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+
+/* ---------- 2. Buttons ---------- */
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--brand);border-color:var(--brand);color:var(--white)}
+.btn-main:hover{background:#561a4d}
+.btn-ghost{background:transparent;color:var(--ink)}
+
+/* ---------- 3. Top bar ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(221,227,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo img{height:42px;width:auto}
+.logo i{width:20px;height:20px;background:var(--brand);display:inline-block;border-radius:4px;box-shadow:10px 10px 0 -2px var(--orchid)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--brand)}
+nav .btn{padding:9px 20px;color:var(--white)}
+
+/* ---------- 4. Hero (first screen) ---------- */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:800;margin-bottom:22px}
+.hero p{color:var(--muted);font-size:19px;max-width:46ch;margin-bottom:32px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+/* The pixel "P": a grid of small squares built by JavaScript below */
+#pixelP{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:340px;margin-left:auto;width:100%}
+#pixelP span{aspect-ratio:1;border-radius:5px;background:var(--brand);animation:pop .5s both}
+#pixelP span.empty{background:transparent;animation:none}
+#pixelP span.y{background:var(--orchid)}
+#pixelP span.g{background:var(--steel)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ---------- 5. Services ---------- */
+.services{background:var(--white);border-block:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font-size:26px}
+.svc p{color:var(--muted)}
+
+/* ---------- 6. Process (a real sequence, so numbers make sense) ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{border-left:4px solid var(--brand);padding-left:16px;counter-increment:s}
+.step:nth-child(2){border-color:var(--orchid)}
+.step:nth-child(3){border-color:var(--steel)}
+.step:nth-child(4){border-color:var(--ink)}
+.step h3{font-size:21px;margin-bottom:6px}
+.step h3::before{content:counter(s) ". "}
+.step p{color:var(--muted);font-size:16px}
+
+/* ---------- 7. Our work ---------- */
+.work{background:var(--brand);color:var(--white)}
+.work .lead{color:#D6C3D2}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj{background:#4E1F47;border-radius:var(--radius);overflow:hidden}
+.thumb{height:150px;display:grid;place-items:center;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:var(--ink)}
+.proj:nth-child(1) .thumb{background:var(--paper);color:var(--brand)}
+.proj:nth-child(2) .thumb{background:var(--orchid);color:var(--white)}
+.proj:nth-child(3) .thumb{background:var(--steel);color:var(--ink)}
+.proj div.t{padding:20px}
+.proj h3{font-size:20px;margin-bottom:6px}
+.proj p{color:#D6C3D2;font-size:15px}
+.proj .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--paper);text-underline-offset:4px}
+.proj .more:hover{color:var(--orchid)}
+
+/* ---------- 8. About ---------- */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.about p{color:var(--muted);margin-bottom:16px}
+.facts{list-style:none}
+.facts li{padding:16px 0;border-top:1px solid var(--line);font-weight:500}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+
+/* ---------- 9. Contact ---------- */
+.contact{background:var(--brand);color:var(--white)}
+.contact .lead{color:#E6D8E3}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.btn-wa{background:var(--paper);border-color:var(--paper);color:var(--brand);margin-bottom:26px}
+.dohead{font-size:24px;margin-bottom:10px}
+.do{list-style:none}
+.do li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(221,227,232,.3)}
+.do li:last-child{border-bottom:1px solid rgba(221,227,232,.3)}
+.do strong{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700}
+.do span{display:flex;gap:16px;font-size:15px;white-space:nowrap}
+.do a{font-weight:700;text-underline-offset:4px}
+.do a:hover{color:var(--orchid)}
+.direct p{margin-bottom:10px}
+.direct a{font-weight:700}
+
+footer{padding:26px 0;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- 10. Phones and tablets ---------- */
+@media(max-width:860px){
+  .hero .wrap,.about .wrap,.contact .wrap,.svc{grid-template-columns:1fr}
+  #pixelP{margin:10px 0 0;max-width:240px}
+  .steps,.projects{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media(max-width:560px){.steps,.projects{grid-template-columns:1fr}}
+/* Respect people who turn off animations in their phone settings */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 11. Dropdown menu ---------- */
+.drop{position:relative}
+.drop>button{background:none;border:0;font:inherit;font-weight:500;color:inherit;cursor:pointer}
+.menu{position:absolute;top:100%;left:-16px;min-width:230px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:8px;box-shadow:0 14px 34px rgba(58,15,52,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.menu a{display:block;padding:9px 12px;border-radius:8px}
+.menu a:hover{background:var(--paper)}
+.drop.open .menu{opacity:1;visibility:visible;transform:none}
+#burger{display:none;background:none;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700}
+/* ---------- 12. Changing pictures ---------- */
+.show{padding-top:0}
+.slides{display:grid;border-radius:var(--radius);overflow:hidden;border:10px solid var(--brand);background:var(--white)}
+.slides img{grid-area:1/1;width:100%;height:auto;display:block;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.4s}
+.slides img.on{opacity:1;transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.tabs button{padding:10px 20px}
+.tabs .on{background:var(--brand);border-color:var(--brand);color:var(--white)}
+.thumb img{width:100%;height:150px;object-fit:cover;display:block}
+/* ---------- 13. Scroll transitions ---------- */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.seen{opacity:1;transform:none}
+@media(max-width:860px){
+  #burger{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:12px;padding:18px 22px;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - 68px);overflow:auto}
+  nav.open{display:flex}
+  nav a:not(.btn){display:block}
+  nav .btn{text-align:center}
+  .menu{position:static;display:none;box-shadow:none;transform:none}
+  .drop.open .menu{display:block}
+}
+/* ---------- 14. Flowing pictures, service pictures, footer ---------- */
+.flow{overflow:hidden;padding:0 0 60px}
+.track{display:flex;width:max-content;animation:flow 30s linear infinite}
+.flow:hover .track{animation-play-state:paused}
+.track figure{width:clamp(260px,34vw,440px);margin-right:24px}
+.track img{width:100%;display:block;border-radius:var(--radius)}
+@keyframes flow{to{transform:translateX(-50%)}}
+.pic{display:block;width:100%;height:auto;max-width:360px;margin:14px 0;border-radius:var(--radius)}
+.cols{display:grid!important;grid-template-columns:repeat(4,1fr) 1.6fr;gap:24px;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.cols h4{margin-bottom:8px;color:var(--ink)}
+.cols>div>a:not(.logo){display:block;text-decoration:none;padding:5px 0}
+@media(max-width:860px){.cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.flow{overflow-x:auto}}
+/* ---------- 15. Video background ---------- */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 68px);display:grid;align-items:center}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,7,31,.85),rgba(58,15,52,.35))}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1,.hero p,.hero .btn-ghost{color:#fff}
+.hero .btn-ghost{border-color:#fff}
+#pixelP span:not(.empty):not(.y):not(.g){background:var(--paper)}
+/* ---------- 16. Three big pictures ---------- */
+.cover{position:relative;height:calc(min(62vw,760px)*.5625 + 160px);overflow:hidden;background:var(--ink);color:#fff}
+.cover figure{position:absolute;top:40px;left:50%;width:min(62vw,760px);text-align:center;transform:translateX(-50%) scale(.6);opacity:0;transition:transform .8s,opacity .8s}
+.cover img{width:100%;display:block;border-radius:var(--radius)}
+.cover figure.c{opacity:1;z-index:2;transform:translateX(-50%)}
+.cover figure.l{opacity:.55;transform:translateX(-135%) scale(.8) rotate(-2deg)}
+.cover figure.r{opacity:.55;transform:translateX(35%) scale(.8) rotate(2deg)}
+.cover button{position:absolute;bottom:18px;z-index:3;border:0;border-radius:999px;padding:10px 22px;background:var(--paper);color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
+.prev{right:calc(50% + 8px)}.next{left:calc(50% + 8px)}
+/* Same frame for every big picture, without cutting any of it */
+.cover img{aspect-ratio:16/9;object-fit:cover;background:#14040f}
+/* ---------- 17. Numbers and service cards ---------- */
+.stats{padding:56px 0 0}
+.band{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 0;text-align:center;color:var(--brand)}
+.band p+p{border-left:2px solid var(--orchid)}
+.band b{display:block;font:800 46px 'Bricolage Grotesque',sans-serif}
+.platform{padding-top:64px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{display:flex;flex-direction:column;min-height:420px;padding:22px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand),var(--ink));color:#fff;text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:15px;color:#E6D8E3}
+/* flex:1 makes the picture take all the free space in the card */
+.card img{width:100%;flex:1;height:0;min-height:230px;object-fit:cover;border-radius:10px;margin-top:14px}
+.card span{align-self:flex-end;font-size:26px;margin-top:14px}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+/* Show each project screenshot fully */
+.thumb{height:auto}
+.thumb img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+/* Big logo in the top section */
+.hero-logo{max-width:360px;width:100%;margin-left:auto}
+.hero-logo img{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero-logo{margin:10px 0 0;max-width:240px}}
+/* Smaller top buttons, language switch */
+.hero .btn{padding:10px 18px;font-size:15px}
+#lang{padding:9px 14px;font-size:14px;cursor:pointer;background:transparent;color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo"><img src="logo.png" alt="">Divexa</a>
+    <button id="burger" type="button" aria-expanded="false">Menu</button>
+    <nav>
+      <div class="drop">
+        <button type="button" aria-expanded="false">Services &#9662;</button>
+        <div class="menu">
+          <a href="#platform">Business websites</a>
+          <a href="#platform">Management systems</a>
+          <a href="#platform">Online shops</a>
+          <a href="#platform">All services</a>
+        </div>
+      </div>
+      <a href="#process">Process</a>
+      <a href="#work">Our work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-main">Get a free quote</a>
+      <button type="button" id="lang" class="btn btn-ghost">Kinyarwanda</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <!-- BACKGROUND VIDEOS: they play one after another. Add more names in the script (part F). -->
+    <video id="bg" src="videos/3.mp4" autoplay muted playsinline aria-hidden="true"></video>
+    <div class="wrap">
+      <div>
+        <h1>We build websites that win customers.</h1>
+        <p>Divexa designs fast, good-looking websites for businesses, Management systems, Online shops, Care and updates of systems in Rwanda and all over the world. You tell us what you do, we make sure people find you and trust you.</p>
+        <div class="actions">
+          <a href="#contact" class="btn btn-main">Get a free quote</a>
+          <a href="#work" class="btn btn-ghost">See our work</a>
+          <a href="about.html" class="btn btn-ghost">Who we are</a>
+        </div>
+      </div>
+      <div class="hero-logo"><img src="logo-full.png" alt="Divexa logo"></div>
+    </div>
+  </section>
+
+  <!-- CHANGING PICTURES: replace the files in the images folder, or change src="..." -->
+  <!-- THREE BIG PICTURES: the middle one is larger -->
+  <div class="cover"><figure><img src="images/traffic.png" alt="Traffic analysis"><figcaption>Traffic analysis</figcaption></figure><figure><img src="images/sales.png" alt="Web development"><figcaption>Web development</figcaption></figure><figure><img src="images/customers.png" alt="Customer insights"><figcaption>Customer insights</figcaption></figure><figure><img src="images/web-2.png" alt="Business website"><figcaption>Business website</figcaption></figure><button type="button" class="prev">Previous</button><button type="button" class="next">Next</button></div>
+
+  <!-- NUMBERS -->
+  <section class="stats">
+    <div class="wrap"><div class="band">
+      <p><b>2023</b>Operating since</p>
+      <p><b>37</b>Sites we built</p>
+    </div></div>
+  </section>
+
+  <!-- SERVICE CARDS: change the pictures images/card-1.svg to card-4.svg -->
+  <section id="platform" class="platform">
+    <div class="wrap">
+      <h2>Everything you need in one place</h2>
+      <p class="lead">Design, build, launch and care, from one team.</p>
+      <div class="cards">
+        <a class="card" href="https://wa.me/250794402997" target="_blank" rel="noopener"><h3>Website editing</h3><p>We change your text, pictures and pages whenever you need.</p><img src="images/card-editing.png" alt="Website editing"></a>
+        <a class="card" href="https://wa.me/250794402997" target="_blank" rel="noopener"><h3>Business and professional email</h3><p>Email addresses with your own business name.</p><img src="images/card-email.png" alt="Business and professional email"></a>
+        <a class="card" href="https://wa.me/250794402997" target="_blank" rel="noopener"><h3>Domains</h3><p>We help you choose and register your web address.</p><img src="images/card-domains.png" alt="Domains"></a>
+        <a class="card" href="https://wa.me/250794402997" target="_blank" rel="noopener"><h3>Care and updates</h3><p>Hosting, fixes and changes after your site is live.</p><img src="images/card-care.png" alt="Care and updates"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How a project works</h2>
+      <p class="lead">Simple steps, and you see progress the whole way.</p>
+      <div class="steps">
+        <div class="step"><h3>Talk</h3><p>We learn about your business, your customers and what you want the site to do.</p></div>
+        <div class="step"><h3>Design</h3><p>You see the layout and colours first and give feedback before we code.</p></div>
+        <div class="step"><h3>Build</h3><p>We build it to load fast and look right on phones, tablets and computers.</p></div>
+        <div class="step"><h3>Launch</h3><p>We put it online with your domain, test everything and teach you how to use it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p class="lead">Real projects built for real organisations.</p>
+      <div class="projects">
+        <!-- For each demo: put its link in href="..." (a folder like demo-school/index.html, or a full https:// link).
+             Later you can replace the text inside .thumb with <img src="screenshot.png" alt="..."> -->
+        <article class="proj">
+          <a class="thumb" href="#" target="_blank" rel="noopener"><img src="images/work-kca.png" alt="Kigali Christian Academy attendance system"></a>
+          <div class="t"><h3>Kigali Christian Academy attendance system</h3><p>Daily attendance for nursery and primary classes, from N1 to P6.</p></div>
+        </article>
+        <article class="proj">
+          <a class="thumb" href="#" target="_blank" rel="noopener"><img src="images/work-pagetide.png" alt="Pagetide"></a>
+          <div class="t"><h3>Pagetide</h3><p>Search free classics, read them in your browser, or publish your own book.</p></div>
+        </article>
+        <article class="proj">
+          <a class="thumb" href="#" target="_blank" rel="noopener"><img src="images/work-tesrapl.png" alt="TESRAPL Ltd website"></a>
+          <div class="t"><h3>Security and IT company website</h3><p>A professional site for a CCTV installation and IT services firm.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div>
+        <h2>A local team that answers fast</h2>
+        <p>Divexa is a web studio based in Rwanda. We are software engineers who care about clean code and clear design, and we speak English and Kinyarwanda with our clients.</p>
+        <p>We keep things honest: a fair price, a clear deadline, and a website you actually understand.</p>
+      </div>
+      <div><img class="pic" src="images/about-map.png" alt="Map showing our location"><ul class="facts">
+        <li>Mobile-first: works well on any phone</li>
+        <li>Fast loading, even on slow internet</li>
+        <li>Clear pricing before we start</li>
+        <li>Support after launch</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Tell us about your project</h2>
+        <p class="lead">Message us on WhatsApp and we reply the same day.</p>
+        <a class="btn btn-wa" href="https://wa.me/250794402997?text=Hello%20Divexa%2C%20I%20want%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <div class="direct">
+          <p>WhatsApp and calls: <a href="https://wa.me/250794402997">0794 402 997</a></p>
+          <!-- EMAIL: add this line when you have it:
+          <p>Email: <a href="mailto:YOUR@EMAIL">YOUR@EMAIL</a></p> -->
+          <p>Location: Kigali, Rwanda</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="dohead">What we do</h3>
+        <ul class="do">
+          <li><strong>Business website</strong><span><a href="#work">See sample</a><a href="https://wa.me/250794402997?text=Hello%20Divexa%2C%20I%20need%20a%20business%20website." target="_blank" rel="noopener">Ask us</a></span></li>
+          <li><strong>Management system</strong><span><a href="#work">See sample</a><a href="https://wa.me/250794402997?text=Hello%20Divexa%2C%20I%20need%20a%20management%20system." target="_blank" rel="noopener">Ask us</a></span></li>
+          <li><strong>Online shop</strong><span><a href="#work">See sample</a><a href="https://wa.me/250794402997?text=Hello%20Divexa%2C%20I%20need%20an%20online%20shop." target="_blank" rel="noopener">Ask us</a></span></li>
+          <li><strong>Something else</strong><span><a href="https://wa.me/250794402997?text=Hello%20Divexa%2C%20I%20have%20a%20different%20project." target="_blank" rel="noopener">Ask us</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols"><div><h4>Services</h4><a href="#platform">Business websites</a><a href="#platform">Management systems</a><a href="#platform">Online shops</a><a href="#platform">Care and updates</a></div><div><h4>Explore</h4><a href="#work">Our work</a><a href="#platform">What we offer</a><a href="#process">How it works</a></div><div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div><div><h4>Support</h4><a href="https://wa.me/250794402997">WhatsApp us</a><a href="tel:+250794402997">Call 0794 402 997</a></div><div><a href="#top" class="logo"><img src="logo.png" alt="">Divexa</a><p>Websites for businesses, Management systems, Online shops, Care and updates of systems in Rwanda and all over the world.</p></div></div>
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> Divexa. All rights reserved.</span>
+    <span>Websites built in Rwanda.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- B. Footer year updates itself ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- C. Menu and dropdown ---------- */
+const nav = document.querySelector('nav'), burger = document.getElementById('burger');
+const drop = document.querySelector('.drop'), dropBtn = drop.querySelector('button');
+function setDrop(open){ drop.classList.toggle('open', open); dropBtn.setAttribute('aria-expanded', open); }
+dropBtn.onclick = () => setDrop(!drop.classList.contains('open'));
+burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
+document.addEventListener('click', e => {
+  if (!drop.contains(e.target) || e.target.closest('a')) setDrop(false);
+  if (e.target.closest('nav a')) nav.classList.remove('open');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrop(false); });
+
+/* ---------- E. Sections slide in when you scroll to them ---------- */
+const watcher = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.add('seen'); watcher.unobserve(x.target); }
+}));
+document.querySelectorAll('main section:not(.hero) .wrap').forEach(el => { el.classList.add('reveal'); watcher.observe(el); });
+
+/* ---------- F. Background videos, one after another ---------- */
+const videos = ['videos/3.mp4', 'videos/1.mp4', 'videos/2.mp4'];
+const bg = document.getElementById('bg');
+let v = 0;
+bg.muted = true; // browsers only autoplay muted videos
+bg.addEventListener('ended', () => { // when one ends, start the next
+  v = (v + 1) % videos.length;
+  bg.src = videos[v];
+  bg.play();
+});
+
+/* ---------- G. Three big pictures ---------- */
+const figs = document.querySelectorAll('.cover figure');
+let mid = 0;
+function turn(step){
+  const n = figs.length;
+  mid = (mid + step + n) % n;
+  figs.forEach((f, i) => {
+    f.className = i === mid ? 'c' : i === (mid + 1) % n ? 'r' : i === (mid - 1 + n) % n ? 'l' : '';
+  });
+}
+turn(0);
+let auto = setInterval(() => turn(1), 3500);
+function press(step){ clearInterval(auto); turn(step); auto = setInterval(() => turn(1), 3500); }
+document.querySelector('.prev').onclick = () => press(-1);
+document.querySelector('.next').onclick = () => press(1);
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
